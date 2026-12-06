@@ -70,13 +70,18 @@ public final class SyncManager {
         store.saveContext(contextJson.toString());
 
         // --- выбор персоны (ребёнка) ---
-        long personId = resolvePerson(contextJson);
+        long personId = resolvePerson(contextJson, api);
+        if (personId <= 0) {
+            post(listener, false, "В аккаунте нет ученика (ребёнка)");
+            return;
+        }
 
-        // --- выбор учебной группы (класса) ---
-        JSONArray groups = contextJson.optJSONArray("eduGroups");
-        Models.EduGroup group = resolveGroup(groups);
+        // --- учебные группы (классы) ребёнка ---
+        report(listener, "Класс…");
+        JSONArray childGroups = groupsOfPerson(api, personId);
+        Models.EduGroup group = pickClassGroup(childGroups);
         if (group == null) {
-            post(listener, false, "В аккаунте нет учебной группы (класса)");
+            post(listener, false, "Для ученика не найден активный класс");
             return;
         }
         store.savePerson(personId);
@@ -171,8 +176,9 @@ public final class SyncManager {
 
     // ---------- выбор объектов ----------
 
-    private long resolvePerson(JSONObject context) throws org.json.JSONException {
-        long saved = store.getPerson();
+    /** Разрешает personId ребёнка: сохранённый, единый ребёнок, context.personId,
+     *  а если аккаунт родительский без детей в контексте — через /users/me/children. */
+    private long resolvePerson(JSONObject context, ApiClient api) throws ApiClient.ApiException, org.json.JSONException {
         JSONArray children = context.optJSONArray("children");
         List<Long> childIds = new ArrayList<>();
         if (children != null) {
@@ -181,23 +187,34 @@ public final class SyncManager {
                 if (id > 0) childIds.add(id);
             }
         }
+        long saved = store.getPerson();
         if (saved > 0 && childIds.contains(saved)) return saved;
         if (childIds.size() == 1) return childIds.get(0);
+        if (childIds.size() > 1) return childIds.get(0);
+
+        // Альтернатива: аккаунт сам ученик.
         long ctxPerson = context.optLong("personId", -1);
         if (ctxPerson > 0) return ctxPerson;
+
+        // Резерв: список детей через /users/me/children (родительский аккаунт).
+        JSONArray ids = new JSONArray(api.get("users/me/children", null));
+        if (ids.length() > 0) return ids.optLong(0);
+
         return childIds.isEmpty() ? 0 : childIds.get(0);
     }
 
-    private Models.EduGroup resolveGroup(JSONArray groups) throws org.json.JSONException {
+    /** Получает полные данные групп ребёнка: /persons/{id}/edu-groups. */
+    private JSONArray groupsOfPerson(ApiClient api, long personId) throws ApiClient.ApiException, org.json.JSONException {
+        JSONArray arr = new JSONArray(api.get("persons/" + personId + "/edu-groups", null));
+        return arr;
+    }
+
+    /** Выбирает класс (type Group/Class, без родителя, самый свежий год). */
+    static Models.EduGroup pickClassGroup(JSONArray groups) throws org.json.JSONException {
         if (groups == null) return null;
         List<Models.EduGroup> all = new ArrayList<>();
         for (int i = 0; i < groups.length(); i++) {
-            Models.EduGroup g = Models.parseGroup(groups.getJSONObject(i));
-            all.add(g);
-        }
-        long saved = store.getGroup();
-        for (Models.EduGroup g : all) {
-            if (g.id == saved && isClassGroup(g)) return g;
+            all.add(Models.parseGroup(groups.getJSONObject(i)));
         }
         Models.EduGroup best = null;
         for (Models.EduGroup g : all) {
@@ -207,10 +224,10 @@ public final class SyncManager {
         return best != null ? best : (all.isEmpty() ? null : all.get(0));
     }
 
-    private static boolean isClassGroup(Models.EduGroup g) {
+    static boolean isClassGroup(Models.EduGroup g) {
         String type = g.type == null ? "" : g.type.toLowerCase(Locale.ROOT);
         if (type.equals("subgroup")) return false;
-        if (g.parentIds != null) return false;
+        if (g.parentIds != null && !g.parentIds.isEmpty()) return false;
         return type.equals("group") || type.equals("class") || type.isEmpty();
     }
 
@@ -254,7 +271,8 @@ public final class SyncManager {
             if (days != null) {
                 for (int i = 0; i < days.length(); i++) {
                     JSONObject day = days.getJSONObject(i);
-                    if (!today.equals(day.optString("date", "").substring(0, Math.min(10, day.optString("date", "").length())))) continue;
+                    String dayDate = day.optString("date", "");
+                    if (!today.equals(dayDate.substring(0, Math.min(10, dayDate.length())))) continue;
                     Map<Long, String> subj = new HashMap<>();
                     JSONArray daySubjects = day.optJSONArray("subjects");
                     if (daySubjects != null) {
@@ -323,7 +341,7 @@ public final class SyncManager {
     }
 
     /** Карта разрешает предмет для оценки: lesson id → subjectId, work id → subjectId. */
-    private static String buildMarkMap(String scheduleJson) {
+    static String buildMarkMap(String scheduleJson) {
         JSONObject map = new JSONObject();
         JSONObject lessons = new JSONObject();
         JSONObject works = new JSONObject();
@@ -364,7 +382,7 @@ public final class SyncManager {
         return map.toString();
     }
 
-    private static double parseMarkValue(String v) {
+    static double parseMarkValue(String v) {
         try {
             return Double.parseDouble(v.trim());
         } catch (Exception e) {

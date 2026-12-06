@@ -96,7 +96,7 @@ public class LoginActivity extends Activity {
                     @Override
                     public void onDone(boolean ok, String error) {
                         if (!ok) {
-                            // Синхронизация не обязательна для входа.
+                            store.saveSyncError(error != null ? error : "неизвестная ошибка");
                         }
                         WidgetProvider.updateAll(LoginActivity.this);
                     }

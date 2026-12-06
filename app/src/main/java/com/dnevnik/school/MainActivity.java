@@ -96,6 +96,10 @@ public class MainActivity extends android.app.Activity {
         }
         updateHeader();
         if (current != null) current.onShow();
+        // Пока не синхронизировано — запускаем автоматическую синхронизацию.
+        if (store.getLastSync() == 0) {
+            refresh();
+        }
     }
 
     private void updateHeader() {
@@ -134,7 +138,10 @@ public class MainActivity extends android.app.Activity {
             syncStatus.setText(getString(R.string.sync_ok,
                     new SimpleDateFormat("HH:mm, d MMM", Locale.getDefault()).format(new Date(lastSync))));
         } else {
-            syncStatus.setText(getString(R.string.no_data));
+            String syncError = store.getSyncError();
+            syncStatus.setText(syncError != null
+                    ? getString(R.string.sync_error, syncError)
+                    : getString(R.string.no_data));
         }
     }
 
@@ -154,6 +161,7 @@ public class MainActivity extends android.app.Activity {
                 syncing = false;
                 btnRefresh.setEnabled(true);
                 if (ok) {
+                    store.clearSyncError();
                     WidgetProvider.updateAll(MainActivity.this);
                     updateHeader();
                     if (current != null) current.onShow();

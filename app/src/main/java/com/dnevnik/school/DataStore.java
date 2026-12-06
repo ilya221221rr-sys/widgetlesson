@@ -80,6 +80,10 @@ public final class DataStore {
         return prefs.getLong("last_sync", 0);
     }
 
+    public void saveSyncError(String error) { prefs.edit().putString("sync_error", error).apply(); }
+    public String getSyncError() { return prefs.getString("sync_error", null); }
+    public void clearSyncError() { prefs.edit().remove("sync_error").apply(); }
+
     /** Полная очистка данных аккаунта (выход). */
     public void clearAll() {
         prefs.edit().clear().apply();
