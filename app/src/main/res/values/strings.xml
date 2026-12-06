@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Школьный дневник</string>
+
+    <!-- Tabs -->
+    <string name="tab_schedule">Расписание</string>
+    <string name="tab_marks">Оценки</string>
+    <string name="tab_homework">Домашнее</string>
+    <string name="tab_profile">Профиль</string>
+
+    <!-- Login -->
+    <string name="login_title">Вход в Дневник.ру</string>
+    <string name="login_hint_token">Токен API Дневника.ру (access_token)</string>
+    <string name="login_btn_token">Войти по токену</string>
+    <string name="login_btn_browser">Войти через браузер</string>
+    <string name="login_hint_browser">Откроется страница Дневника.ру — войдите и нажмите «Разрешить». Токен получится автоматически.</string>
+    <string name="login_error">Не удалось войти. Проверьте токен или интернет.</string>
+    <string name="login_token_invalid">Токен недействителен или отозван (401).</string>
+
+    <!-- Common -->
+    <string name="refresh">Обновить</string>
+    <string name="refreshing">Обновление…</string>
+    <string name="sync_ok">Обновлено в %1$s</string>
+    <string name="sync_error">Ошибка обновления: %1$s</string>
+    <string name="no_data">Пока нет данных — нажмите «Обновить»</string>
+    <string name="loading">Загрузка…</string>
+    <string name="empty">Ничего не найдено</string>
+    <string name="retry">Повторить</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">Расписание</string>
+    <string name="schedule_empty">На этой неделе нет уроков</string>
+    <string name="schedule_today">Сегодня</string>
+    <string name="schedule_cancelled">Урок отменён</string>
+    <string name="schedule_next_week">След. неделя</string>
+    <string name="schedule_prev_week">Букв. неделя</string>
+    <string name="lesson_cabinet">Кабинет: %1$s</string>
+
+    <!-- Marks -->
+    <string name="marks_title">Оценки</string>
+    <string name="marks_today">Оценки за сегодня</string>
+    <string name="marks_avg">Средний балл: %1$s</string>
+    <string name="marks_count">Всего оценок: %1$d</string>
+    <string name="marks_by_subject">По предметам</string>
+
+    <!-- Homework -->
+    <string name="homework_title">Домашнее задание</string>
+    <string name="homework_tomorrow">На завтра</string>
+    <string name="homework_files">Файлов: %1$d</string>
+    <string name="homework_important">Важное</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_student">Ученик</string>
+    <string name="profile_school">Школа</string>
+    <string name="profile_class">Класс</string>
+    <string name="profile_token_status">Статус синхронизации</string>
+    <string name="profile_logout">Выйти из аккаунта</string>
+    <string name="profile_widget_hint">Виджет обновляется автоматически раз в 30 минут. Длиное нажатие на рабочий стол → Виджеты.</string>
+    <string name="profile_about">Приложение использует официальный API Дневника.ру (api.dnevnik.ru). Не является продуктом Дневника.ру.</string>
+    <string name="profile_select_child">Выбор ребёнка</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Школьный дневник</string>
+    <string name="widget_today_lessons">Сегодня</string>
+    <string name="widget_marks_today">Оценок: %1$d</string>
+    <string name="widget_homework_tomorrow">ДЗ завтра: %1$d</string>
+    <string name="widget_no_lessons">Сегодня нет уроков</string>
+    <string name="widget_sync_failed">Ошибка синхронизации</string>
+
+    <!-- Days -->
+    <string name="day_mon">Пн</string>
+    <string name="day_tue">Вт</string>
+    <string name="day_wed">Ср</string>
+    <string name="day_thu">Чт</string>
+    <string name="day_fri">Пт</string>
+    <string name="day_sat">Сб</string>
+    <string name="day_sun">Вс</string>
+</resources>

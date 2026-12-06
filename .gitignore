@@ -1,0 +1,21 @@
+# Build toolchain (downloaded locally, not part of the app source)
+.tools/
+.build/
+
+# Reference repos (cloned for API study, not app code)
+refs/
+
+# Keep the built APK and the build script in the repo
+!dist/
+!app/tools/
+
+# OS / editor
+.DS_Store
+*.iml
+.idea/
+local.properties
+
+# Keys never committed
+*.keystore
+*.keystore.ks
+*.jks

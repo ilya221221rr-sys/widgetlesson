@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="indigo_900">#1E1B4B</color>
+    <color name="indigo_700">#4338CA</color>
+    <color name="indigo_600">#4F46E5</color>
+    <color name="indigo_500">#6366F1</color>
+    <color name="violet_600">#7C3AED</color>
+    <color name="violet_500">#8B5CF6</color>
+
+    <color name="bg_page">#F4F5FB</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_card_alt">#EEF0FB</color>
+    <color name="text_primary">#1F2233</color>
+    <color name="text_secondary">#6B7084</color>
+    <color name="text_hint">#9AA0B5</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="divider">#E6E8F2</color>
+
+    <color name="mark_5">#16A34A</color>
+    <color name="mark_4">#2563EB</color>
+    <color name="mark_3">#F59E0B</color>
+    <color name="mark_2">#DC2626</color>
+
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_header_start">#4F46E5</color>
+    <color name="widget_header_end">#7C3AED</color>
+</resources>
